@@ -103,3 +103,7 @@ Option D. Supporting decisions:
   `bump_catalog.py` skips a repo with no GitHub release and pins coaster on the
   first run after one exists. Codex and Copilot lines get added when coaster
   ships those packages.
+- **2026-12-08** — coaster `v0.3.0` ships Codex and Copilot packages, so its
+  entry declares all three hosts and is pinned like the others. Its Codex
+  package holds five of its six skills, without `challenge`; the README's
+  "Available today" table says so under the hosts.

@@ -19,9 +19,18 @@
         "naming",
         "handoff"
       ],
+      "version": "0.3.0",
+      "ref": "v0.3.0",
+      "sha": "215170dcc8fadd92485f7195f2e19d4597dc6348",
       "hosts": {
         "claude": {
           "path": "hosts/claude"
+        },
+        "codex": {
+          "path": "hosts/codex/plugins/coaster"
+        },
+        "copilot": {
+          "path": "hosts/copilot"
         }
       }
     },
