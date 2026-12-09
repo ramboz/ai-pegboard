@@ -9,6 +9,7 @@
     {
       "name": "coaster",
       "description": "A light-weight front door for new project ideas: capture a hunch, scout the field, read the evidence through six lenses, decide, name it and hand it off.",
+      "version": "0.3.0",
       "category": "Engineering",
       "keywords": [
         "idea-triage",
@@ -22,7 +23,9 @@
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/ramboz/coaster.git",
-        "path": "hosts/claude"
+        "path": "hosts/claude",
+        "ref": "v0.3.0",
+        "sha": "215170dcc8fadd92485f7195f2e19d4597dc6348"
       }
     },
     {

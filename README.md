@@ -139,10 +139,12 @@ Pegboard currently distributes:
 
 | Plugin | What it does | Claude Code | Codex | Copilot CLI |
 |---|---|:-:|:-:|:-:|
-| [coaster](https://github.com/ramboz/coaster) | A light-weight front door for new project ideas: capture a hunch, scout the field, read the evidence through six lenses, decide, name it and hand it off. | ✓ | — | — |
+| [coaster](https://github.com/ramboz/coaster) | A light-weight front door for new project ideas: capture a hunch, scout the field, read the evidence through six lenses, decide, name it and hand it off. | ✓ | ✓ | ✓ |
 | [jig](https://github.com/ramboz/jig) | Spec-driven, review-enforced, hook-gated AI-native development workflow: scaffold a project, split specs into slices, implement with TDD, review independently, reconcile, land. | ✓ | ✓ | ✓ |
 | [servo](https://github.com/ramboz/servo) | Closed-loop scaffolder for unattended agent operations: oracle scoring, headless agent loops, hooks, and worktree races — tailored to each project's signals. | ✓ | ✓ | ✓ |
 | [shaper](https://github.com/ramboz/shaper) | Release shaping before implementation starts: appetite, shaped bets, release cutlines, no-gos, and handoff guidance into specs. | ✓ | ✓ | ✓ |
+
+On Codex, coaster has five of its six skills: its opt-in `challenge` waits for a later release.
 
 **vellum and gauge are coming soon.** Their places on the tool wall are shown here because they fill the design-to-code and steering parts of the lifecycle, but they are not yet wired into this marketplace.
 
