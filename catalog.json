@@ -46,9 +46,9 @@
         "hooks",
         "scaffold"
       ],
-      "version": "2.18.0",
-      "ref": "v2.18.0",
-      "sha": "13059c95104a4f9a366d6f369e67158e4a1bc943",
+      "version": "2.18.1",
+      "ref": "v2.18.1",
+      "sha": "6ec0d264e565586008d396ff1428936537989ca2",
       "hosts": {
         "claude": {
           "path": "hosts/claude"

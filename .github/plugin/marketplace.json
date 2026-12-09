@@ -31,7 +31,7 @@
     {
       "name": "jig",
       "description": "Spec-driven, review-enforced, hook-gated AI-native development workflow: scaffold a project, split specs into slices, implement with TDD, review independently, reconcile, land.",
-      "version": "2.18.0",
+      "version": "2.18.1",
       "category": "Engineering",
       "keywords": [
         "workflow",
@@ -45,8 +45,8 @@
         "source": "github",
         "repo": "ramboz/jig",
         "path": "hosts/copilot",
-        "ref": "v2.18.0",
-        "sha": "13059c95104a4f9a366d6f369e67158e4a1bc943"
+        "ref": "v2.18.1",
+        "sha": "6ec0d264e565586008d396ff1428936537989ca2"
       }
     },
     {
