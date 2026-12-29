@@ -1,6 +1,6 @@
 {
   "name": "ai-pegboard-lean",
-  "description": "ramboz's lean AI workbench, in beta: jig guides a session, servo judges pull requests, hopper has planned work built while you are away, gauge reports.",
+  "description": "ramboz's AI workbench, the betas: jig guides a session, servo judges pull requests, hopper has planned work built while you are away, gauge reports.",
   "owner": {
     "name": "ramboz",
     "url": "https://github.com/ramboz"
@@ -21,14 +21,12 @@
         "source": "git-subdir",
         "url": "https://github.com/ramboz/jig.git",
         "path": "v3/lean",
-        "ref": "v3-lean",
-        "sha": "46d331364127094e5ba9e540f6c994ec37765715"
+        "ref": "beta"
       }
     },
     {
       "name": "servo",
       "description": "Judges a pull request by the rules on your main branch: check your work before you push, or have a fresh agent review the pull request.",
-      "version": "1.0.0-beta.8",
       "category": "Engineering",
       "keywords": [
         "quality-gates",
@@ -41,14 +39,12 @@
         "source": "git-subdir",
         "url": "https://github.com/ramboz/servo.git",
         "path": "check",
-        "ref": "v1.0.0-beta.8",
-        "sha": "319df78687ee2d723b6d36bc12131cca077c1b47"
+        "ref": "beta"
       }
     },
     {
       "name": "hopper",
       "description": "Has the slices you approved built while you are away, and leaves you pull requests that were checked and reviewed.",
-      "version": "0.2.0-beta.3",
       "category": "Engineering",
       "keywords": [
         "unattended",
@@ -61,14 +57,12 @@
         "source": "git-subdir",
         "url": "https://github.com/ramboz/hopper.git",
         "path": "hosts/claude",
-        "ref": "v0.2.0-beta.3",
-        "sha": "6ce938ec0dfae0924470340f761d7d07fe13310f"
+        "ref": "beta"
       }
     },
     {
       "name": "gauge",
       "description": "Tells you what was built, what waits for you, what is stuck and what it cost. It only reads.",
-      "version": "1.0.0-beta.6",
       "category": "Engineering",
       "keywords": [
         "reporting",
@@ -81,8 +75,7 @@
         "source": "git-subdir",
         "url": "https://github.com/ramboz/gauge.git",
         "path": "hosts/claude",
-        "ref": "v1.0.0-beta.6",
-        "sha": "060272a3baa1abbf3ab16b6d5117bf40b63148da"
+        "ref": "beta"
       }
     }
   ]

@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
-"""bump_catalog.py — pin every catalog plugin to its newest GitHub release.
+"""bump_catalog.py — pin every catalog plugin to its latest GitHub release.
 
 For each plugin in catalog.json whose `pin` is not false:
-    1. the release: with a `series` such as "v3.", the highest version among the releases
-       whose tag starts with it, betas included; without one, the repo's latest release
+    1. GET /repos/{repo}/releases/latest             → tag (e.g. v2.16.2) and version
     2. GET /repos/{repo}/git/ref/tags/{tag}          → commit SHA (annotated tags are peeled)
-    3. GET /repos/{repo}/contents/{path}?ref={tag}   → every declared host package exists at that
-       tag, and its plugin.json has the plugin's name and the release's version
+    3. GET /repos/{repo}/contents/{path}?ref={tag}   → every declared host package exists at that tag
 then rewrites catalog.json's `version` / `ref` / `sha`. Run
 `python3 scripts/build_marketplaces.py` afterwards to regenerate the descriptors.
 
@@ -15,17 +13,15 @@ Honours GH_TOKEN / GITHUB_TOKEN (unauthenticated GitHub API allows 60 requests/h
 Usage:
     python3 scripts/bump_catalog.py [--plugin NAME ...] [--dry-run]
 
-Exit codes: 0 updated or already current · 1 a declared host package is missing or a wrong
-one at the release tag (that plugin is left untouched) · 2 GitHub API / network error
+Exit codes: 0 updated or already current · 1 a declared host package is missing at the
+release tag (that plugin is left untouched) · 2 GitHub API / network error
 """
 
 from __future__ import annotations
 
 import argparse
-import base64
 import json
 import os
-import re
 import sys
 import urllib.error
 import urllib.request
@@ -36,17 +32,15 @@ ROOT = Path(__file__).resolve().parent.parent
 API = "https://api.github.com"
 _KEY_ORDER = (
     "name", "description", "repo", "homepage", "category", "keywords",
-    "pin", "series", "version", "ref", "sha", "hosts",
+    "pin", "version", "ref", "sha", "hosts",
 )
-MANIFESTS = {"claude": ".claude-plugin/plugin.json", "codex": ".codex-plugin/plugin.json", "copilot": ".plugin/plugin.json"}
-_VERSION_RE = re.compile(r"^v?(\d+)\.(\d+)\.(\d+)(?:-([a-z]+)\.(\d+))?$")
 
 
 class ApiError(RuntimeError):
     pass
 
 
-def _api(path: str) -> Any:
+def _api(path: str) -> Optional[Dict[str, Any]]:
     """GET an API path; None on 404, ApiError on anything else that fails."""
     headers = {
         "Accept": "application/vnd.github+json",
@@ -68,35 +62,12 @@ def _api(path: str) -> Any:
         raise ApiError(f"GET {path} failed: {exc}") from None
 
 
-def _order(tag: str) -> Optional[tuple]:
-    """A key that sorts versions, a final one after its betas; None when `tag` isn't a version."""
-    match = _VERSION_RE.match(tag)
-    if match is None:
+def resolve_release(repo: str) -> Optional[Dict[str, str]]:
+    """{'tag', 'version', 'sha'} for the repo's latest release, or None when it has none."""
+    release = _api(f"/repos/{repo}/releases/latest")
+    if release is None:
         return None
-    major, minor, patch, stage, number = match.groups()
-    return (int(major), int(minor), int(patch), stage is None, stage or "", int(number or 0))
-
-
-def newest_tag(repo: str, series: Optional[str]) -> Optional[str]:
-    if series is None:
-        release = _api(f"/repos/{repo}/releases/latest")
-        return release["tag_name"] if release else None
-    tags: List[str] = []
-    page = 1
-    while True:
-        releases = _api(f"/repos/{repo}/releases?per_page=100&page={page}") or []
-        tags += [r["tag_name"] for r in releases if not r.get("draft")]
-        if len(releases) < 100:
-            break
-        page += 1
-    return max((t for t in tags if t.startswith(series) and _order(t)), key=_order, default=None)
-
-
-def resolve_release(repo: str, series: Optional[str] = None) -> Optional[Dict[str, str]]:
-    """{'tag', 'version', 'sha'} for the repo's newest release in the series, or None when it has none."""
-    tag = newest_tag(repo, series)
-    if tag is None:
-        return None
+    tag = release["tag_name"]
     ref = _api(f"/repos/{repo}/git/ref/tags/{tag}")
     if ref is None:
         raise ApiError(f"{repo}: release {tag} exists but its tag ref is missing")
@@ -110,25 +81,15 @@ def resolve_release(repo: str, series: Optional[str] = None) -> Optional[Dict[st
     return {"tag": tag, "version": tag[1:] if tag.startswith("v") else tag, "sha": sha}
 
 
-def wrong_packages(plugin: Dict[str, Any], release: Dict[str, str]) -> List[str]:
-    """What is wrong with the plugin's host packages at the release: missing, or another name or version."""
-    problems = []
-    for host, spec in plugin["hosts"].items():
+def missing_packages(repo: str, tag: str, hosts: Dict[str, Dict[str, str]]) -> List[str]:
+    missing = []
+    for host, spec in hosts.items():
         path = spec["path"]
-        base = f"/repos/{plugin['repo']}/contents/"
-        prefix = "" if path in ("", ".") else f"{path}/"
-        if prefix and _api(f"{base}{path}?ref={release['tag']}") is None:
-            problems.append(f"{host}: {path} is missing")
+        if path in ("", "."):
             continue
-        file = _api(f"{base}{prefix}{MANIFESTS[host]}?ref={release['tag']}")
-        if file is None:
-            problems.append(f"{host}: {prefix}{MANIFESTS[host]} is missing")
-            continue
-        manifest = json.loads(base64.b64decode(file["content"]))
-        found = (manifest.get("name"), manifest.get("version"))
-        if found != (plugin["name"], release["version"]):
-            problems.append(f"{host}: the package is {found[0]} {found[1]}")
-    return problems
+        if _api(f"/repos/{repo}/contents/{path}?ref={tag}") is None:
+            missing.append(f"{host}: {path}")
+    return missing
 
 
 def _ordered(plugin: Dict[str, Any]) -> Dict[str, Any]:
@@ -149,15 +110,13 @@ def bump(catalog_path: Path, only: Optional[List[str]] = None, dry_run: bool = F
         if plugin.get("pin") is False:
             out.write(f"{name}: pin=false, tracking the default branch — skipped\n")
             continue
-        series = plugin.get("series")
-        release = resolve_release(plugin["repo"], series)
+        release = resolve_release(plugin["repo"])
         if release is None:
-            what = f"no release {series}* yet" if series else "no GitHub release yet"
-            out.write(f"{name}: {plugin['repo']} has {what} — skipped\n")
+            out.write(f"{name}: {plugin['repo']} has no GitHub release yet — skipped\n")
             continue
-        wrong = wrong_packages(plugin, release)
-        if wrong:
-            out.write(f"{name}: {release['tag']} doesn't have the declared packages ({'; '.join(wrong)}) — NOT bumped\n")
+        missing = missing_packages(plugin["repo"], release["tag"], plugin["hosts"])
+        if missing:
+            out.write(f"{name}: {release['tag']} lacks declared host packages ({'; '.join(missing)}) — NOT bumped\n")
             exit_code = 1
             continue
         before = (plugin.get("version"), plugin.get("ref"), plugin.get("sha"))

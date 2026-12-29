@@ -4,7 +4,7 @@
     "name": "ramboz"
   },
   "metadata": {
-    "description": "ramboz's lean AI workbench, in beta: jig guides a session, servo judges pull requests, hopper has planned work built while you are away, gauge reports."
+    "description": "ramboz's AI workbench, the betas: jig guides a session, servo judges pull requests, hopper has planned work built while you are away, gauge reports."
   },
   "plugins": [
     {
@@ -21,14 +21,12 @@
         "source": "github",
         "repo": "ramboz/jig",
         "path": "v3/lean",
-        "ref": "v3-lean",
-        "sha": "46d331364127094e5ba9e540f6c994ec37765715"
+        "ref": "beta"
       }
     },
     {
       "name": "gauge",
       "description": "Tells you what was built, what waits for you, what is stuck and what it cost. It only reads.",
-      "version": "1.0.0-beta.6",
       "category": "Engineering",
       "keywords": [
         "reporting",
@@ -40,8 +38,7 @@
         "source": "github",
         "repo": "ramboz/gauge",
         "path": "hosts/copilot",
-        "ref": "v1.0.0-beta.6",
-        "sha": "060272a3baa1abbf3ab16b6d5117bf40b63148da"
+        "ref": "beta"
       }
     }
   ]

@@ -10,8 +10,7 @@
         "source": "git-subdir",
         "url": "https://github.com/ramboz/jig.git",
         "path": "./v3/lean",
-        "ref": "v3-lean",
-        "sha": "46d331364127094e5ba9e540f6c994ec37765715"
+        "ref": "beta"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -25,8 +24,7 @@
         "source": "git-subdir",
         "url": "https://github.com/ramboz/gauge.git",
         "path": "./hosts/codex/plugins/gauge",
-        "ref": "v1.0.0-beta.6",
-        "sha": "060272a3baa1abbf3ab16b6d5117bf40b63148da"
+        "ref": "beta"
       },
       "policy": {
         "installation": "AVAILABLE",
