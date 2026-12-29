@@ -31,7 +31,7 @@ claude plugin install gauge@ai-pegboard-beta --scope local
 
 Then start a new session. `--scope local` installs for you in this project only. Take only the lines that you want; hopper needs jig and servo.
 
-**You need** Python 3.9 or later. For servo also a project on GitHub, git 2.41 or later (`git --version`), and [`gh`](https://cli.github.com) with your login; its review needs a Mac. For hopper all of that, a Mac, and Claude Code 2.1.326 or later (`claude --version`).
+**You need** Python 3.9 or later. For servo also a project on GitHub, git 2.41 or later (`git --version`), and [`gh`](https://cli.github.com), logged in with `gh auth login`; its review needs a Mac. For hopper all of that, a Mac, and Claude Code 2.1.326 or later (`claude --version`).
 
 **For hopper, one more line,** so that your terminal knows the command. It takes the newest installed version, and keeps the Mac awake while hopper works:
 
@@ -41,7 +41,7 @@ echo 'hopper() { caffeinate -i "$(ls -t ~/.claude/plugins/cache/ai-pegboard-beta
 
 Open a new terminal. `hopper --version` prints the version.
 
-**Do you have an older jig, servo or hopper?** Then read [Change over](#change-over) first. Two of the same tool get in each other's way.
+**Do you have an older jig, servo, hopper or gauge?** Then do [Change over](#change-over) before these lines. Two of the same tool get in each other's way.
 
 jig and gauge can be installed in Codex and GitHub Copilot CLI too, but nobody has used them there for real work yet:
 
@@ -117,17 +117,20 @@ The second line once for each plugin and project. servo's check on GitHub doesn'
 
 ## Change over
 
-Do this in each project, after the lines under [Install](#install). `claude plugin list` shows what you have.
+Do this before the lines under [Install](#install). `claude plugin list` shows what you have, and for each plugin its `Scope`.
 
-**From the first lean betas** (`jig-lean`, and hopper or servo from an address of their own):
+**From the first lean betas** (`jig-lean`, and hopper, servo or gauge from an address of their own): uninstall them. Leave out what you don't have.
 
 ```sh
 claude plugin uninstall jig-lean@jig-lean --scope local
 claude plugin uninstall hopper@hopper --scope local
 claude plugin uninstall servo@servo --scope local
+claude plugin uninstall gauge@gauge --scope local
 ```
 
-Leave out what you don't have. After the last project: `claude plugin marketplace remove jig-lean`, and the same for `hopper` and `servo`. If you made the folder `~/lean`, delete it and the line with `lean/servo` in `~/.zshrc`.
+The list says `Scope: user` for one of them? Then it is installed for all your projects. Put `--scope user` in place of `--scope local` for that one, which takes it out of all of them, once. With `Scope: local`, repeat its line in each project that has it.
+
+After the last project: `claude plugin marketplace remove jig-lean`, and the same for `hopper`, `servo` and `gauge`. Keep `servo` if you still use servo 0.x somewhere, as it comes from a marketplace of the same name. If you made the folder `~/lean`, delete it and the line with `lean/servo` in `~/.zshrc`.
 
 **From jig 2, or an older servo:** turn it off in the projects where you try the new one. It stays on everywhere else. Use the name that `claude plugin list` shows, for example:
 
