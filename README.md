@@ -33,6 +33,14 @@ Then start a new session. `--scope local` installs for you in this project only.
 
 **You need** Python 3.9 or later. For servo, a project on GitHub, and [`gh`](https://cli.github.com) with your login. For hopper, also a Mac, git 2.41 or later, and Claude Code 2.1.326 or later.
 
+**For hopper, one more line,** so that your terminal knows the command. It takes the newest installed version, and keeps the Mac awake while hopper works:
+
+```sh
+echo 'hopper() { caffeinate -i "$(ls -td ~/.claude/plugins/cache/ai-pegboard-lean/hopper/*/ | head -1)bin/hopper" "$@"; }' >> ~/.zshrc
+```
+
+Open a new terminal. `hopper --version` prints the version.
+
 **Do you have an older jig, servo or hopper?** Then read [Change over](#change-over) first. Two of the same tool get in each other's way.
 
 jig and gauge can be installed in Codex and GitHub Copilot CLI too, but nobody has used them there for real work yet:
@@ -59,16 +67,20 @@ Allow an hour for the first time. Take a public project on GitHub where a mistak
    Its check is red this once, as main has no rules yet.
 2. **Plan something small.** In a new session on main: "Plan this with the spec skill: … Two slices at most." You get numbered criteria and a test for each. **This is where your attention counts,** as the worker is held to these and to nothing else.
    A slice that you want built has to be `ready`. Merge the plan. That is your approval.
-3. **Let it build.** Start the session with `caffeinate -i claude`, so that the Mac stays awake, and say "run hopper", or "run hopper for all slices". Leave the lid open and go away.
+3. **Let it build.** In a terminal, in the project's folder: `hopper status` shows what comes next and what is missing, for free. Then `hopper run` builds one slice, and `hopper run --all` one after the other. Leave the lid open and go away.
+   Don't start a long run from a Claude session: Claude Code stops a command after a while.
 4. **Look at the pull request and merge it,** or close it. Programs have checked and reviewed it, and no person. "What did hopper build?" gives you a report with the costs.
 
-| Say or type | What happens | Cost |
+| In a Claude session | What happens | Cost |
 |---|---|---|
-| `/servo:check` | runs the project's checks on your work before you push | free |
+| `/servo:check` | runs the project's checks on your work before you push | what your tests cost, so usually nothing |
 | `/servo:review 12` | a fresh agent reviews pull request 12 and writes its result there | up to twice `max_usd` in `servo.json` |
-| "what is hopper doing" | what is next, stuck or waiting for you, and what is missing on your computer | free |
-| "run hopper" | builds the next slice, or goes on where it was. It can be stopped at any time | up to the limits in `hopper.json` |
-| "what did this cost" | gauge's report | free |
+| "What did hopper build?" | gauge's report: what was built, what waits for you, what is stuck, and what it cost | free |
+
+| In a terminal | What happens | Cost |
+|---|---|---|
+| `hopper status` | shows what is next, stuck or waiting for you, and what was spent today | free |
+| `hopper run`, `hopper run --all` | builds, or goes on where it was. Ctrl-C is safe | up to the limits in `hopper.json` |
 
 ### If it stops
 
@@ -110,7 +122,7 @@ claude plugin uninstall jig-lean@jig-lean --scope local
 claude plugin uninstall hopper@hopper --scope local
 ```
 
-After the last project: `claude plugin marketplace remove jig-lean`, and the same for `hopper`. If you made the folder `~/lean`, delete it and its line in `~/.zshrc`.
+After the last project: `claude plugin marketplace remove jig-lean`, and the same for `hopper`. If you made the folder `~/lean`, delete it and the line with `lean/servo` in `~/.zshrc`.
 
 **From jig 2, or an older servo:** turn it off in the projects where you try the lean one. It stays on everywhere else. Use the name that `claude plugin list` shows, for example:
 
@@ -126,7 +138,7 @@ There is no way yet to move a project's jig 2 files over, so take a project that
 claude plugin uninstall jig@ai-pegboard-lean --scope local
 ```
 
-The same for the others. After the last project: `claude plugin marketplace remove ai-pegboard-lean`. What the tools wrote in your project are plain files. For servo and hopper, delete the branch rule on GitHub first if you set one, then `servo.json`,
+The same for the others. After the last project: `claude plugin marketplace remove ai-pegboard-lean`, and delete the line `hopper()` in `~/.zshrc`. What the tools wrote in your project are plain files. For servo and hopper, delete the branch rule on GitHub first if you set one, then `servo.json`,
 `hopper.json` and `.github/workflows/servo.yml`.
 
 ## Tell us
