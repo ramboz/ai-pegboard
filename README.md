@@ -2,7 +2,7 @@
 
 # The lean pegboard
 
-> **In preparation.** jig and servo still have to be released. Until then this branch names unreleased versions of both. Please don't pass it on yet.
+> **In preparation.** jig `v3.0.0-beta.18` still has to be released. Until then this branch names an unreleased version of jig. Please don't pass it on yet.
 
 Four small tools for building software with AI, from one place. **They are betas.** The [pegboard on `main`](https://github.com/ramboz/ai-pegboard) has the older tools, and stays as it is.
 
@@ -10,7 +10,7 @@ Four small tools for building software with AI, from one place. **They are betas
 | Plugin | What it does | Release | Claude Code | Codex | Copilot CLI |
 |---|---|---|:-:|:-:|:-:|
 | [jig](https://github.com/ramboz/jig) | Guides an AI session: the working rules, your decisions and the work that is ready, and four short skills to plan, build, fix and decide. | `v3-lean` | ✓ | ✓ | ✓ |
-| [servo](https://github.com/ramboz/servo) | Judges a pull request by the rules on your main branch: check your work before you push, or have a fresh agent review the pull request. | `v1-lean` | ✓ | — | — |
+| [servo](https://github.com/ramboz/servo) | Judges a pull request by the rules on your main branch: check your work before you push, or have a fresh agent review the pull request. | `v1.0.0-beta.8` | ✓ | — | — |
 | [hopper](https://github.com/ramboz/hopper) | Has the slices you approved built while you are away, and leaves you pull requests that were checked and reviewed. | `v0.2.0-beta.3` | ✓ | — | — |
 | [gauge](https://github.com/ramboz/gauge) | Tells you what was built, what waits for you, what is stuck and what it cost. It only reads. | `v1.0.0-beta.6` | ✓ | ✓ | ✓ |
 <!-- plugins:end -->
@@ -121,14 +121,15 @@ The second line once for each plugin and project. servo's check on GitHub doesn'
 
 Do this in each project, after the lines under [Install](#install). `claude plugin list` shows what you have.
 
-**From the first lean betas** (`jig-lean`, and hopper from its own address):
+**From the first lean betas** (`jig-lean`, and hopper or servo from an address of their own):
 
 ```sh
 claude plugin uninstall jig-lean@jig-lean --scope local
 claude plugin uninstall hopper@hopper --scope local
+claude plugin uninstall servo@servo --scope local
 ```
 
-After the last project: `claude plugin marketplace remove jig-lean`, and the same for `hopper`. If you made the folder `~/lean`, delete it and the line with `lean/servo` in `~/.zshrc`.
+Leave out what you don't have. After the last project: `claude plugin marketplace remove jig-lean`, and the same for `hopper` and `servo`. If you made the folder `~/lean`, delete it and the line with `lean/servo` in `~/.zshrc`.
 
 **From jig 2, or an older servo:** turn it off in the projects where you try the lean one. It stays on everywhere else. Use the name that `claude plugin list` shows, for example:
 

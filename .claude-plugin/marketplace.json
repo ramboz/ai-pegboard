@@ -28,6 +28,7 @@
     {
       "name": "servo",
       "description": "Judges a pull request by the rules on your main branch: check your work before you push, or have a fresh agent review the pull request.",
+      "version": "1.0.0-beta.8",
       "category": "Engineering",
       "keywords": [
         "quality-gates",
@@ -40,8 +41,8 @@
         "source": "git-subdir",
         "url": "https://github.com/ramboz/servo.git",
         "path": "check",
-        "ref": "v1-lean",
-        "sha": "0fc87d3eaede5431f839f3af14252cdd08bd4d45"
+        "ref": "v1.0.0-beta.8",
+        "sha": "319df78687ee2d723b6d36bc12131cca077c1b47"
       }
     },
     {
