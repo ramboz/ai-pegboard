@@ -1,188 +1,158 @@
-![AI Pegboard — tools for the AI-native software lifecycle](ai-pegboard.png)
+![AI Pegboard: tools for the AI-native software lifecycle](ai-pegboard.png)
 
-**Tools for the AI-native software lifecycle.**
+# The pegboard, beta
 
-AI Pegboard brings together a set of focused tools for the everyday work of building software with AI — deciding whether an idea is worth building, shaping what to build, carrying design intent into code, implementing it rigorously, proving the result, and seeing where attention is needed.
+Four small tools for building software with AI, from one place. **These are the newest betas.** The [pegboard on `main`](https://github.com/ramboz/ai-pegboard) has the proper releases, which for now are the older tools.
 
-Each tool owns a different part of the loop.
+<!-- plugins:start -->
+| Plugin | What it does | Release | Claude Code | Codex | Copilot CLI |
+|---|---|---|:-:|:-:|:-:|
+| [jig](https://github.com/ramboz/jig) | Guides an AI session: the working rules, your decisions and the work that is ready, and four short skills to plan, build, fix and decide. | `beta` | ✓ | ✓ | ✓ |
+| [servo](https://github.com/ramboz/servo) | Judges a pull request by the rules on your main branch: check your work before you push, or have a fresh agent review the pull request. | `beta` | ✓ | — | — |
+| [hopper](https://github.com/ramboz/hopper) | Has the slices you approved built while you are away, and leaves you pull requests that were checked and reviewed. | `beta` | ✓ | — | — |
+| [gauge](https://github.com/ramboz/gauge) | Tells you what was built, what waits for you, what is stuck and what it cost. It only reads. | `beta` | ✓ | ✓ | ✓ |
+<!-- plugins:end -->
 
-| Tool | Role | What it does | Status |
-| --- | --- | --- | --- |
-| **[coaster](https://github.com/ramboz/coaster)** | **Triage** | Decide whether an idea is worth building. | Available |
-| **[shaper](https://github.com/ramboz/shaper)** | **Shape** | Turn intent into bounded releases. | Available |
-| **vellum** | **Design** | Carry visual intent into code with measurable fidelity. | Coming soon |
-| **[jig](https://github.com/ramboz/jig)** | **Build** | Turn specs into reviewed software. | Available |
-| **[servo](https://github.com/ramboz/servo)** | **Prove** | Evaluate outcomes against intent and produce evidence. | Available |
-| **gauge** | **Steer** | See progress, risk, blockers, and where attention is needed. | Coming soon |
+Use jig alone, or all four: jig guides, servo judges, hopper runs the workers, gauge reports.
 
-```text
-TRIAGE       SHAPE        DESIGN        BUILD         PROVE
-coaster      shaper       vellum        jig           servo
-   │            │            │           │              │
-   └────────────┴────────────┴───────────┴──────────────┘
-                             │
-                           gauge
-                           STEER
-```
-
-This isn't a rigid pipeline. The tools compose where they are useful, and feedback flows between them.
-
-## The tool wall
-
-### coaster — triage the idea
-
-> Is this idea worth building, and what would it be?
-
-Coaster covers the stretch before a project exists. It captures a hunch in your own words, scouts the field for who already does it, reads the evidence through six lenses, optionally pressure-tests it, and records your decision. Then it names the idea and hands it off to shaper and jig.
-
-It stays light: plain Markdown skills, nothing else to install or run. It hands research and challenge to richer skills when you have them installed. Challenge is opt-in and encouraging rather than adversarial, and every decision stays yours.
-
-_Decide whether an idea is worth building._
-
-### shaper — shape the work
-
-> What should we build, and how much of it?
-
-Shaper turns product intent into bounded releases. It helps establish appetite, decide what fits above or below the cutline, identify risks and no-gos, and define what must be true for a release to count as successful.
-
-Shaper operates above implementation: it decides the shape of the work before that work becomes specs and slices.
-
-_Shape intent into bounded releases._
-
-### vellum — preserve design intent
-
-> What should the interface look like, exactly?  
-> (Coming soon to AI Pegboard.)
-
-Vellum covers the design side of the AI build loop. It carries an interface from brief and design through measurable redlines, implementation, and fidelity review.
-
-Instead of asking an implementation agent to eyeball a mockup, Vellum turns an accepted design into a measurable contract and drives the build toward it.
-
-```text
-BRIEF & DESIGN → REDLINE ⇄ BUILD → VERIFY
-```
-
-Vellum can work independently, but is designed to compose especially well with Jig and Servo:
-
-```text
-Design AI → vellum → jig → servo
-```
-
-Vellum preserves the visual intent, Jig structures the implementation, and Servo supplies evaluation evidence.
-
-Vellum is under active development and **is not yet distributed through Pegboard**. It will join the tool wall in a future release.
-
-_Carry visual intent into code._
-
-### jig — build with discipline
-
-> How do we turn intent into working software without losing the plot?
-
-Jig provides the implementation workflow: specs, vertical slices, test-driven development, review, reconciliation, and landing.
-
-It gives AI-assisted development durable structure so that implementation state lives in the repository rather than disappearing into a conversation.
-
-_Turn specs into reviewed software._
-
-### servo — prove the outcome
-
-> Did what we built actually achieve what we intended?
-
-Servo turns success criteria into executable evaluation. It combines deterministic checks and model-based judgment where appropriate, runs guarded evaluation loops, and records evidence behind the result.
-
-Other Pegboard tools can compose with Servo rather than inventing their own evaluation systems — Vellum, for example, uses Servo to measure interface fidelity.
-
-_Evaluate outcomes against intent._
-
-### gauge — know where to look
-
-> Across all this work, what needs attention?  
-> (Coming soon to AI Pegboard.)
-
-Gauge provides the higher-level view across projects and milestones. It surfaces progress, risk, blockers, cost, velocity, and the work that most needs human attention.
-
-Where the other tools operate inside individual pieces of the development lifecycle, Gauge helps you see and steer the system around them.
-
-_See progress, risk, and attention._
-
-## One workshop, different tools
-
-Pegboard isn't trying to turn the software lifecycle into one giant agent or one prescribed workflow.
-
-The tools deliberately operate at different levels:
-
-```text
-Idea / opportunity           →  coaster
-Release / product intent     →  shaper
-Visual intent                →  vellum
-Change / implementation      →  jig
-Outcome / evidence           →  servo
-Project / portfolio          →  gauge
-```
-
-Use the tools you need.
-
-A backend change might use Jig and Servo without Vellum. A UI feature might use Vellum, Jig, and Servo together. Shaper can sit above either when the work needs to be bounded into a release, while Gauge provides visibility across the work already underway. Coaster comes first only when there is no project yet, just an idea to test.
-
-The common idea is simple:
-
-```text
-intent → explicit artifacts → disciplined execution → evidence → human steering
-```
-
-The pegboard is the workshop wall where those tools live.
-
-## Available today
-
-Pegboard currently distributes:
-
-
-| Plugin | What it does | Claude Code | Codex | Copilot CLI |
-|---|---|:-:|:-:|:-:|
-| [coaster](https://github.com/ramboz/coaster) | A light-weight front door for new project ideas: capture a hunch, scout the field, read the evidence through six lenses, decide, name it and hand it off. | ✓ | ✓ | ✓ |
-| [jig](https://github.com/ramboz/jig) | Spec-driven, review-enforced, hook-gated AI-native development workflow: scaffold a project, split specs into slices, implement with TDD, review independently, reconcile, land. | ✓ | ✓ | ✓ |
-| [servo](https://github.com/ramboz/servo) | Closed-loop scaffolder for unattended agent operations: oracle scoring, headless agent loops, hooks, and worktree races — tailored to each project's signals. | ✓ | ✓ | ✓ |
-| [shaper](https://github.com/ramboz/shaper) | Release shaping before implementation starts: appetite, shaped bets, release cutlines, no-gos, and handoff guidance into specs. | ✓ | ✓ | ✓ |
-
-On Codex, coaster has five of its six skills: its opt-in `challenge` waits for a later release.
-
-**vellum and gauge are coming soon.** Their places on the tool wall are shown here because they fill the design-to-code and steering parts of the lifecycle, but they are not yet wired into this marketplace.
+A **slice** is a small change, planned in a file: what it has to do, as numbered points, and a test for them. A **worker** is Claude Code, started by hopper to build one slice in a copy of your project.
 
 ## Install
 
-Register the marketplace once per host, then install plugins as `name@ai-pegboard`.
+In your project's folder, with [Claude Code](https://code.claude.com/docs):
 
-**Claude Code**
-
-```text
-/plugin marketplace add ramboz/ai-pegboard
-/plugin install jig@ai-pegboard
+```sh
+claude plugin marketplace add ramboz/ai-pegboard#beta
+claude plugin install jig@ai-pegboard-beta --scope local
+claude plugin install servo@ai-pegboard-beta --scope local
+claude plugin install hopper@ai-pegboard-beta --scope local
+claude plugin install gauge@ai-pegboard-beta --scope local
 ```
 
-**Codex**
+Then start a new session. `--scope local` installs for you in this project only. Take only the lines that you want; hopper needs jig and servo.
 
-```bash
-codex plugin marketplace add ramboz/ai-pegboard
-codex plugin add jig@ai-pegboard
+**You need** Python 3.9 or later. For servo also a project on GitHub, git 2.41 or later (`git --version`), and [`gh`](https://cli.github.com) with your login; its review needs a Mac. For hopper all of that, a Mac, and Claude Code 2.1.326 or later (`claude --version`).
+
+**For hopper, one more line,** so that your terminal knows the command. It takes the newest installed version, and keeps the Mac awake while hopper works:
+
+```sh
+echo 'hopper() { caffeinate -i "$(ls -t ~/.claude/plugins/cache/ai-pegboard-beta/hopper/*/bin/hopper | head -1)" "$@"; }' >> ~/.zshrc
 ```
 
-**GitHub Copilot CLI**
+Open a new terminal. `hopper --version` prints the version.
 
-```bash
-copilot plugin marketplace add ramboz/ai-pegboard
-copilot plugin install jig@ai-pegboard
+**Do you have an older jig, servo or hopper?** Then read [Change over](#change-over) first. Two of the same tool get in each other's way.
+
+jig and gauge can be installed in Codex and GitHub Copilot CLI too, but nobody has used them there for real work yet:
+
+```sh
+codex plugin marketplace add ramboz/ai-pegboard --ref beta
+codex plugin add jig@ai-pegboard-beta
+
+copilot plugin marketplace add ramboz/ai-pegboard#beta
+copilot plugin install jig@ai-pegboard-beta
 ```
 
-Swap `jig` for any plugin in the table above. A plugin only appears in a
-host's descriptor when its repository ships a committed package for that host,
-so `codex plugin list` / `copilot plugin marketplace browse ai-pegboard` show
-exactly what will install. Each plugin is pinned to its latest GitHub release;
-one without a release yet installs from its default branch until it has one.
+## Try jig in five minutes
 
-## What's next
+Say to Claude: "We keep all amounts in whole cents. Write that down." It writes that to a file, on a branch of its own. Stay on that branch, start a new session, and ask for amounts as decimals. It should stop and ask. Merge the branch if you want to keep the decision.
 
-The pegboard is meant to grow.
+Until your project has a decision or a spec, jig says nothing at the start of a session. That is meant so.
 
-Vellum and Gauge are the next tools planned for integration, bringing the design-to-code fidelity workflow and project portfolio monitoring into the same tool wall as Coaster, Shaper, Jig, and Servo.
+## Have something built while you are away
 
-Empty space on the board is intentional. There are more jobs in the AI-native software lifecycle worth building good tools for.
+Allow an hour for the first time. Take a public project on GitHub where a mistake does no harm, with tests that run with one command and need no database, Docker, login or internet.
+They should not start a server or a browser either: a worker can't do that without [a setting that opens more](https://github.com/ramboz/hopper#tests-that-start-a-server). It can't add packages, so add what a slice needs yourself first.
+
+1. **Set the project up.** Type `/hopper:setup`. It looks whether the project fits, writes `servo.json`, `hopper.json` and a workflow, and tries them for free. Read them: the first two have the cost limits. Merge its pull request.
+   Its check is red this once, as main has no rules yet. It also offers branch rules. With them, only a pull request with both checks green gets into main, and **nobody can push to main any more, you included**. For a first try you can say no.
+2. **Plan something small.** `git checkout main && git pull`, then in a new session: "Plan this with the spec skill: … Two slices at most." You get numbered points and a test for each. **This is where your attention counts,** as the worker is held to these and to nothing else.
+   A slice that you want built has to be `ready`. Say "push it and open a pull request", and merge that. **Merging is your approval to build it.**
+3. **Let it build.** In a terminal, in the project's folder: `hopper status` shows what comes next and what is missing, for free. Then `hopper run` builds one slice, and `hopper run --all` one after the other. Leave the lid open and go away.
+   Don't start a long run from a Claude session: Claude Code stops a command after a while.
+   **What it costs:** with the limits that the setup writes, at most $13 for one slice and $10 a day for this project on this computer. A slice of our demo cost $0.26 to $1.64. With a Claude plan that is an estimate of use, not a bill. Your own sessions for the setup and the plan come on top.
+4. **Look at the pull request and merge it,** or close it. Programs have checked and reviewed it, and no person. "What did hopper build?" gives you a report with the costs.
+
+| In a Claude session | What happens | Cost |
+|---|---|---|
+| `/servo:check` | runs the project's checks on your work before you push | what your tests cost, so usually nothing |
+| `/servo:review 12` | a fresh agent reviews pull request 12 and writes its result there | up to twice `max_usd` in `servo.json` |
+| "What did hopper build?" | gauge's report: what was built, what waits for you, what is stuck, and what it cost | free |
+
+| In a terminal | What happens | Cost |
+|---|---|---|
+| `hopper status` | shows what is next, stuck or waiting for you, and what was spent today | free |
+| `hopper run`, `hopper run --all` | builds, or goes on where it was. Ctrl-C is safe | up to the limits above |
+
+### If it stops
+
+| You see | What to do |
+|---|---|
+| `not set up` | The pull request of step 1 isn't merged yet |
+| `waits: …` | GitHub, the review or the day's limit holds it up. Run `hopper run` again later |
+| `not started: …` | It waits for another slice, or its file names no test. Correct that with a plan |
+| `… is not one of the owners`, or `may not push` | Another GitHub login is active: `gh auth switch` |
+| `stuck` | All tries have failed. The reasons are in the pull request. Often the plan is what is wrong: too much in one slice, or no word on where it ends. Correct the plan and merge that, close the pull request, and delete its branch `hopper/…`. The next run starts afresh |
+| `stopped at a decision` | The slice goes against a decision of yours. The pull request proposes a new one. If you agree, press "Ready for review", merge it, tell Claude "I accept that decision", and merge what it makes of that. If not, close it and change the slice. Delete the branch in both cases |
+| The review is wrong | Comment `servo: accept` and your reason, in one line, on the pull request. Then `/servo:review` with its number. If it is still a draft, press "Ready for review" before you merge |
+
+More is in the guides of [hopper](https://github.com/ramboz/hopper/tree/beta#readme) and [servo](https://github.com/ramboz/servo/blob/beta/check/README.md).
+
+## Good to know
+
+- **jig is advice.** An agent can ignore it. servo's check on GitHub is what counts, and only with a branch rule. On a free plan, GitHub has those for public repos only.
+- **It is as good as your tests.** What neither they nor the review notices gets through.
+- **The commands in `servo.json` and `hopper.json` run as you.** The worker itself runs in Claude Code's sandbox, without your logins and without internet. That is not a separate machine.
+- **In a public repo, all that hopper pushes is public:** plans, drafts and reasons.
+- **It is not shown that these tools make real work better.** In tests with small tasks, jig kept agents from breaking recorded decisions. [What was tried](https://github.com/ramboz/jig/blob/beta/docs/lean/status.md) has the numbers.
+
+## Update
+
+```sh
+claude plugin marketplace update ai-pegboard-beta
+claude plugin update jig@ai-pegboard-beta --scope local
+```
+
+The second line once for each plugin and project. servo's check on GitHub doesn't change with it: `.github/workflows/servo.yml` in your project names it by a commit.
+
+## Change over
+
+Do this in each project, after the lines under [Install](#install). `claude plugin list` shows what you have.
+
+**From the first lean betas** (`jig-lean`, and hopper or servo from an address of their own):
+
+```sh
+claude plugin uninstall jig-lean@jig-lean --scope local
+claude plugin uninstall hopper@hopper --scope local
+claude plugin uninstall servo@servo --scope local
+```
+
+Leave out what you don't have. After the last project: `claude plugin marketplace remove jig-lean`, and the same for `hopper` and `servo`. If you made the folder `~/lean`, delete it and the line with `lean/servo` in `~/.zshrc`.
+
+**From jig 2, or an older servo:** turn it off in the projects where you try the new one. It stays on everywhere else. Use the name that `claude plugin list` shows, for example:
+
+```sh
+claude plugin disable jig@ai-pegboard --scope local
+```
+
+There is no way yet to move a project's jig 2 files over, so take a project that doesn't have them.
+
+## Remove
+
+```sh
+claude plugin uninstall jig@ai-pegboard-beta --scope local
+```
+
+The same for the others. After the last project: `claude plugin marketplace remove ai-pegboard-beta`, and delete the line `hopper()` in `~/.zshrc`. What the tools wrote in your project are plain files. For servo and hopper, delete the branch rule `servo` on GitHub first if you set one (Settings, Rules, Rulesets), then `servo.json`,
+`hopper.json` and `.github/workflows/servo.yml`.
+
+## Tell us
+
+What went wrong or was hard to follow, also if you gave up: [open an issue](https://github.com/ramboz/ai-pegboard/issues). Issues are public, so leave out code and names that aren't.
+
+## For whoever releases this
+
+- **A beta:** release it in the tool's repo, then move that repo's branch `beta` to the release. Nothing changes here: this pegboard names the four branches, and no versions.
+- **A proper release:** publish it in the tool's repo as a full release, not a prerelease. The pegboard on `main` finds it every day and opens a pull request for it. The first time, take the tool's entry from here into the catalog of `main` before that, without `pin` and `ref`: the new tools are in other folders than the old ones.
+
+`catalog.json` is the only file to edit, for a new tool or another text. Then run `python3 scripts/build_marketplaces.py`. [ADR-0002](docs/decisions/adr-0002-a-pegboard-for-the-betas.md) says why there are two pegboards.

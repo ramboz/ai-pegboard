@@ -1,112 +1,90 @@
 {
-  "name": "ai-pegboard",
-  "displayName": "ai-pegboard",
-  "description": "ramboz's AI-native development workbench — coaster, shaper, jig, servo and friends — installable in Claude Code, Codex, and GitHub Copilot CLI from one marketplace.",
+  "name": "ai-pegboard-beta",
+  "displayName": "ai-pegboard-beta",
+  "description": "ramboz's AI workbench, the betas: jig guides a session, servo judges pull requests, hopper has planned work built while you are away, gauge reports.",
   "owner": {
     "name": "ramboz",
     "url": "https://github.com/ramboz"
   },
   "plugins": [
     {
-      "name": "coaster",
-      "description": "A light-weight front door for new project ideas: capture a hunch, scout the field, read the evidence through six lenses, decide, name it and hand it off.",
-      "repo": "ramboz/coaster",
-      "category": "Engineering",
-      "keywords": [
-        "idea-triage",
-        "field-research",
-        "discovery",
-        "naming",
-        "handoff"
-      ],
-      "version": "0.3.0",
-      "ref": "v0.3.0",
-      "sha": "215170dcc8fadd92485f7195f2e19d4597dc6348",
-      "hosts": {
-        "claude": {
-          "path": "hosts/claude"
-        },
-        "codex": {
-          "path": "hosts/codex/plugins/coaster"
-        },
-        "copilot": {
-          "path": "hosts/copilot"
-        }
-      }
-    },
-    {
       "name": "jig",
-      "description": "Spec-driven, review-enforced, hook-gated AI-native development workflow: scaffold a project, split specs into slices, implement with TDD, review independently, reconcile, land.",
+      "description": "Guides an AI session: the working rules, your decisions and the work that is ready, and four short skills to plan, build, fix and decide.",
       "repo": "ramboz/jig",
       "category": "Engineering",
       "keywords": [
         "workflow",
-        "spec-driven",
-        "review",
-        "hooks",
-        "scaffold"
+        "decisions",
+        "specs"
       ],
-      "version": "2.18.0",
-      "ref": "v2.18.0",
-      "sha": "13059c95104a4f9a366d6f369e67158e4a1bc943",
+      "pin": false,
+      "ref": "beta",
       "hosts": {
         "claude": {
-          "path": "hosts/claude"
+          "path": "v3/lean"
         },
         "codex": {
-          "path": "hosts/codex/plugins/jig"
+          "path": "v3/lean"
         },
         "copilot": {
-          "path": "hosts/copilot"
+          "path": "v3/lean"
         }
       }
     },
     {
       "name": "servo",
-      "description": "Closed-loop scaffolder for unattended agent operations: oracle scoring, headless agent loops, hooks, and worktree races — tailored to each project's signals.",
+      "description": "Judges a pull request by the rules on your main branch: check your work before you push, or have a fresh agent review the pull request.",
       "repo": "ramboz/servo",
       "category": "Engineering",
       "keywords": [
-        "evaluation-driven-development",
         "quality-gates",
-        "agent-loop",
-        "scaffold"
+        "review",
+        "pull-requests"
       ],
-      "version": "0.14.0",
-      "ref": "v0.14.0",
-      "sha": "b13e6e8895bd8f32d26b242f6825b55b12f96f5f",
+      "pin": false,
+      "ref": "beta",
       "hosts": {
         "claude": {
-          "path": "hosts/claude"
-        },
-        "codex": {
-          "path": "hosts/codex/plugins/servo"
-        },
-        "copilot": {
-          "path": "hosts/copilot"
+          "path": "check"
         }
       }
     },
     {
-      "name": "shaper",
-      "description": "Release shaping before implementation starts: appetite, shaped bets, release cutlines, no-gos, and handoff guidance into specs.",
-      "repo": "ramboz/shaper",
+      "name": "hopper",
+      "description": "Has the slices you approved built while you are away, and leaves you pull requests that were checked and reviewed.",
+      "repo": "ramboz/hopper",
       "category": "Engineering",
       "keywords": [
-        "release-shaping",
-        "scope",
-        "planning",
-        "specs"
+        "unattended",
+        "agents",
+        "pull-requests"
       ],
-      "version": "0.5.0",
-      "ref": "v0.5.0",
-      "sha": "bdaef21543c39dbffdf454c8eff56f4ec87b3355",
+      "pin": false,
+      "ref": "beta",
+      "hosts": {
+        "claude": {
+          "path": "hosts/claude"
+        }
+      }
+    },
+    {
+      "name": "gauge",
+      "description": "Tells you what was built, what waits for you, what is stuck and what it cost. It only reads.",
+      "repo": "ramboz/gauge",
+      "category": "Engineering",
+      "keywords": [
+        "reporting",
+        "spend",
+        "releases"
+      ],
+      "pin": false,
+      "ref": "beta",
       "hosts": {
         "claude": {
           "path": "hosts/claude"
         },
         "codex": {
-          "path": "hosts/codex/plugins/shaper"
+          "path": "hosts/codex/plugins/gauge"
         },
         "copilot": {
           "path": "hosts/copilot"
