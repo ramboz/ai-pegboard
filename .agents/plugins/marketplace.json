@@ -1,32 +1,17 @@
 {
-  "name": "ai-pegboard",
+  "name": "ai-pegboard-lean",
   "interface": {
-    "displayName": "ai-pegboard"
+    "displayName": "ai-pegboard-lean"
   },
   "plugins": [
-    {
-      "name": "coaster",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/ramboz/coaster.git",
-        "path": "./hosts/codex/plugins/coaster",
-        "ref": "v0.3.0",
-        "sha": "215170dcc8fadd92485f7195f2e19d4597dc6348"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Engineering"
-    },
     {
       "name": "jig",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/ramboz/jig.git",
-        "path": "./hosts/codex/plugins/jig",
-        "ref": "v2.18.0",
-        "sha": "13059c95104a4f9a366d6f369e67158e4a1bc943"
+        "path": "./v3/lean",
+        "ref": "v3-lean",
+        "sha": "46d331364127094e5ba9e540f6c994ec37765715"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -35,28 +20,13 @@
       "category": "Engineering"
     },
     {
-      "name": "servo",
+      "name": "gauge",
       "source": {
         "source": "git-subdir",
-        "url": "https://github.com/ramboz/servo.git",
-        "path": "./hosts/codex/plugins/servo",
-        "ref": "v0.14.0",
-        "sha": "b13e6e8895bd8f32d26b242f6825b55b12f96f5f"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Engineering"
-    },
-    {
-      "name": "shaper",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/ramboz/shaper.git",
-        "path": "./hosts/codex/plugins/shaper",
-        "ref": "v0.5.0",
-        "sha": "bdaef21543c39dbffdf454c8eff56f4ec87b3355"
+        "url": "https://github.com/ramboz/gauge.git",
+        "path": "./hosts/codex/plugins/gauge",
+        "ref": "v1.0.0-beta.6",
+        "sha": "060272a3baa1abbf3ab16b6d5117bf40b63148da"
       },
       "policy": {
         "installation": "AVAILABLE",

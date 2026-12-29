@@ -1,11 +1,10 @@
 name: bump-catalog
 
-# Re-pins every catalog plugin to its latest GitHub release and opens a PR when
-# anything moved. Needs "Allow GitHub Actions to create and approve pull
+# Re-pins every catalog plugin to the newest release of its series and opens a PR when
+# anything moved. On this branch it runs only when started by hand, for the branch
+# `lean`: GitHub runs a schedule only on the default branch. Needs "Allow GitHub Actions to create and approve pull
 # requests" enabled under Settings → Actions → General.
 on:
-  schedule:
-    - cron: "17 6 * * *"
   workflow_dispatch:
 
 permissions:
@@ -24,7 +23,7 @@ jobs:
         with:
           python-version: "3.9"
 
-      - name: Resolve latest releases
+      - name: Resolve newest releases
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/bump_catalog.py
@@ -35,12 +34,12 @@ jobs:
       - name: Open or update the bump PR
         uses: peter-evans/create-pull-request@v7
         with:
-          branch: bot/bump-catalog
+          branch: bot/bump-catalog-lean
           delete-branch: true
-          commit-message: "chore(catalog): pin plugins to their latest releases"
-          title: "chore(catalog): pin plugins to their latest releases"
+          commit-message: "chore(catalog): pin plugins to their newest releases"
+          title: "chore(catalog): pin plugins to their newest releases"
           body: |
-            Automated re-pin of `catalog.json` to each plugin's latest GitHub release,
+            Automated re-pin of `catalog.json` to the newest release of each plugin's series,
             with the three host descriptors and the README table regenerated.
 
             Review the diff, then merge. Users pick the new pins up with their host's

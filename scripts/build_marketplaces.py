@@ -122,7 +122,7 @@ def _validate_plugin(index: int, plugin: Any, seen: set) -> List[str]:
         errors.append(f"{tag}.repo: required GitHub 'owner/repo'")
     if not _non_empty_str(plugin.get("description")):
         errors.append(f"{tag}.description: required")
-    for key in ("version", "ref", "category", "homepage"):
+    for key in ("version", "ref", "series", "category", "homepage"):
         if key in plugin and plugin[key] is not None and not _non_empty_str(plugin[key]):
             errors.append(f"{tag}.{key}: must be a non-empty string when set")
     sha = plugin.get("sha")
