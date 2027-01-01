@@ -43,7 +43,7 @@ Open a new terminal. `hopper --version` prints the version.
 
 **Do you have an older jig, servo, hopper or gauge?** Then do [Change over](#change-over) before these lines. Two of the same tool get in each other's way.
 
-jig and gauge can be installed in Codex and GitHub Copilot CLI too, but nobody has used them there for real work yet:
+jig and gauge can be installed in Codex and GitHub Copilot CLI too. On Copilot both worked in a [small trial](https://github.com/ramboz/jig/blob/v3-lean/docs/lean/status.md#what-was-shown). Nobody has tried them on Codex in a real session yet. On Copilot, a plugin is on in all your projects:
 
 ```sh
 codex plugin marketplace add ramboz/ai-pegboard --ref beta
@@ -51,6 +51,7 @@ codex plugin add jig@ai-pegboard-beta
 
 copilot plugin marketplace add ramboz/ai-pegboard#beta
 copilot plugin install jig@ai-pegboard-beta
+copilot plugin install gauge@ai-pegboard-beta
 ```
 
 ## Try jig in five minutes
