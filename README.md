@@ -8,8 +8,8 @@ Four small tools for building software with AI, from one place. **These are the 
 | Plugin | What it does | Release | Claude Code | Codex | Copilot CLI |
 |---|---|---|:-:|:-:|:-:|
 | [jig](https://github.com/ramboz/jig) | Guides an AI session: the working rules, your decisions and the work that is ready, and four short skills to plan, build, fix and decide. | `beta` | ✓ | ✓ | ✓ |
-| [servo](https://github.com/ramboz/servo) | Judges a pull request by the rules on your main branch: check your work before you push, or have a fresh agent review the pull request. | `beta` | ✓ | — | — |
-| [hopper](https://github.com/ramboz/hopper) | Has the slices you approved built while you are away, and leaves you pull requests that were checked and reviewed. | `beta` | ✓ | — | — |
+| [servo](https://github.com/ramboz/servo) | Judges a pull request by the rules on your main branch: check your work before you push, or have a fresh agent review the pull request. | `beta` | ✓ | — | ✓ |
+| [hopper](https://github.com/ramboz/hopper) | Has the slices you approved built while you are away, and leaves you pull requests that were checked and reviewed. | `beta` | ✓ | — | ✓ |
 | [gauge](https://github.com/ramboz/gauge) | Tells you what was built, what waits for you, what is stuck and what it cost. It only reads. | `beta` | ✓ | ✓ | ✓ |
 <!-- plugins:end -->
 
@@ -43,15 +43,29 @@ Open a new terminal. `hopper --version` prints the version.
 
 **Do you have an older jig, servo, hopper or gauge?** Then do [Change over](#change-over) before these lines. Two of the same tool get in each other's way.
 
-jig and gauge can be installed in Codex and GitHub Copilot CLI too. On Copilot both worked in a [small trial](https://github.com/ramboz/jig/blob/v3-lean/docs/lean/status.md#what-was-shown). Nobody has tried them on Codex in a real session yet. On Copilot, a plugin is on in all your projects:
+### On GitHub Copilot CLI
+
+All four can be installed there. A plugin is then on in all your projects:
+
+```sh
+copilot plugin marketplace add ramboz/ai-pegboard#beta
+copilot plugin install jig@ai-pegboard-beta
+copilot plugin install servo@ai-pegboard-beta
+copilot plugin install hopper@ai-pegboard-beta
+copilot plugin install gauge@ai-pegboard-beta
+```
+
+- **servo's review and hopper's workers still run with Claude Code,** and use your Claude plan. servo's check doesn't need it.
+- **For hopper, install jig and servo in Claude Code too,** with the lines further up, as hopper looks for them there. Only Claude Code has the skill `/hopper:setup`, and the line for your terminal is for that installation.
+- **It was tried only a little.** jig and gauge worked in a [small trial](https://github.com/ramboz/jig/blob/v3-lean/docs/lean/status.md#what-was-shown). Of servo and hopper, only the check, the start of a review and `hopper status` were tried there.
+
+### On Codex
+
+jig and gauge can be installed there. Nobody has tried them in a real session yet:
 
 ```sh
 codex plugin marketplace add ramboz/ai-pegboard --ref beta
 codex plugin add jig@ai-pegboard-beta
-
-copilot plugin marketplace add ramboz/ai-pegboard#beta
-copilot plugin install jig@ai-pegboard-beta
-copilot plugin install gauge@ai-pegboard-beta
 ```
 
 ## Try jig in five minutes

@@ -46,6 +46,9 @@
       "hosts": {
         "claude": {
           "path": "check"
+        },
+        "copilot": {
+          "path": "check"
         }
       }
     },
@@ -64,6 +67,9 @@
       "hosts": {
         "claude": {
           "path": "hosts/claude"
+        },
+        "copilot": {
+          "path": "hosts/copilot"
         }
       }
     },
