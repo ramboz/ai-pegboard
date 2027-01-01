@@ -25,6 +25,40 @@
       }
     },
     {
+      "name": "servo",
+      "description": "Judges a pull request by the rules on your main branch: check your work before you push, or have a fresh agent review the pull request.",
+      "category": "Engineering",
+      "keywords": [
+        "quality-gates",
+        "review",
+        "pull-requests"
+      ],
+      "homepage": "https://github.com/ramboz/servo",
+      "source": {
+        "source": "github",
+        "repo": "ramboz/servo",
+        "path": "check",
+        "ref": "beta"
+      }
+    },
+    {
+      "name": "hopper",
+      "description": "Has the slices you approved built while you are away, and leaves you pull requests that were checked and reviewed.",
+      "category": "Engineering",
+      "keywords": [
+        "unattended",
+        "agents",
+        "pull-requests"
+      ],
+      "homepage": "https://github.com/ramboz/hopper",
+      "source": {
+        "source": "github",
+        "repo": "ramboz/hopper",
+        "path": "hosts/copilot",
+        "ref": "beta"
+      }
+    },
+    {
       "name": "gauge",
       "description": "Tells you what was built, what waits for you, what is stuck and what it cost. It only reads.",
       "category": "Engineering",
